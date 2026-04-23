@@ -1,0 +1,15 @@
+CREATE DATABASE SchoolDB
+GO
+
+USE SchoolDB
+GO
+
+CREATE TABLE Student (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100),
+    Birth DATETIME,
+    Gender BIT,
+    ImgUrl NVARCHAR(255),
+    Mssv NVARCHAR(50),
+    Description NVARCHAR(255)
+)

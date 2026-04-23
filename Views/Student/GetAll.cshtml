@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Example.Models.Domain.Student>
+
+<h2>Danh sách sinh viên</h2>
+
+<table class="table">
+    <tr>
+        <th>MSSV</th>
+        <th>Name</th>
+        <th>Birth</th>
+        <th>Gender</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var s in Model)
+    {
+        <tr>
+            <td>@s.Mssv</td>
+            <td>@s.Name</td>
+            <td>@s.Birth?.ToString("dd/MM/yyyy")</td>
+            <td>@(s.Gender == true ? "Nam" : "Nữ")</td>
+            <td>
+                <a href="/Student/GetStudentById/@s.Id">Chi tiết</a> |
+                <a href="/Student/EditStudentById/@s.Id">Sửa</a> |
+                <a href="/Student/DelStudentById/@s.Id">Xóa</a>
+            </td>
+        </tr>
+    }
+</table>
+
+<a href="/Student/AddStudent">Thêm</a>
